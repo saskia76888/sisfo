@@ -26,6 +26,9 @@ class _JournalFormScreenState extends ConsumerState<JournalFormScreen> {
   bool _isLoading = false;
   int? _placementId;
 
+  // Variabel Warna Biru agar konsisten
+  final Color primaryBlue = const Color(0xFF1976D2);
+
   @override
   void initState() {
     super.initState();
@@ -47,7 +50,6 @@ class _JournalFormScreenState extends ConsumerState<JournalFormScreen> {
         });
       }
     } catch (e) {
-      // Ignore placement fetch errors for now, or log them
       debugPrint("Error fetching placement: $e");
     }
   }
@@ -131,7 +133,7 @@ class _JournalFormScreenState extends ConsumerState<JournalFormScreen> {
         ),
         child: Column(
           children: [
-            Icon(icon, size: 32, color: const Color(0xFF006400)),
+            Icon(icon, size: 32, color: primaryBlue), // Diubah ke Biru
             const SizedBox(height: 8),
             Text(label, style: const TextStyle(fontWeight: FontWeight.w500)),
           ],
@@ -155,12 +157,10 @@ class _JournalFormScreenState extends ConsumerState<JournalFormScreen> {
       final user = ref.read(authRepositoryProvider).currentUser;
       if (user == null) throw Exception('User not logged in');
 
-      // 1. Upload Evidence
       final imageUrl = await ref
           .read(journalRepositoryProvider)
           .uploadEvidence(_imageFile!, user.id);
 
-      // 2. Submit Data
       await ref
           .read(journalRepositoryProvider)
           .submitJournal(
@@ -175,7 +175,7 @@ class _JournalFormScreenState extends ConsumerState<JournalFormScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Jurnal berhasil disimpan!')),
         );
-        context.pop(true); // Go back with success result
+        context.pop(true);
       }
     } catch (e) {
       if (mounted) {
@@ -211,29 +211,35 @@ class _JournalFormScreenState extends ConsumerState<JournalFormScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Title Field
               TextFormField(
                 controller: _titleController,
                 decoration: InputDecoration(
                   labelText: 'Judul Kegiatan',
                   hintText: 'Contoh: Maintenance Server',
+                  focusColor: primaryBlue,
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: primaryBlue), // Diubah ke Biru
+                  ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  prefixIcon: const Icon(LucideIcons.type),
+                  prefixIcon: Icon(LucideIcons.type, color: primaryBlue), // Diubah ke Biru
                 ),
                 validator: (value) =>
                     value == null || value.isEmpty ? 'Judul wajib diisi' : null,
               ),
               const SizedBox(height: 16),
-
-              // Description Field
               TextFormField(
                 controller: _descController,
                 maxLines: 5,
                 decoration: InputDecoration(
                   labelText: 'Deskripsi Kegiatan',
                   hintText: 'Jelaskan apa yang Anda kerjakan hari ini...',
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: primaryBlue), // Diubah ke Biru
+                  ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -244,8 +250,6 @@ class _JournalFormScreenState extends ConsumerState<JournalFormScreen> {
                     : null,
               ),
               const SizedBox(height: 20),
-
-              // Image Picker
               InkWell(
                 onTap: _showImageSourceSelection,
                 child: Container(
@@ -262,16 +266,16 @@ class _JournalFormScreenState extends ConsumerState<JournalFormScreen> {
                         : null,
                   ),
                   child: _imageFile == null
-                      ? const Column(
+                      ? Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Icon(
                               LucideIcons.camera,
                               size: 48,
-                              color: Colors.grey,
+                              color: primaryBlue.withOpacity(0.5), // Diubah ke Biru
                             ),
-                            SizedBox(height: 8),
-                            Text("Ambil Foto Kegiatan"),
+                            const SizedBox(height: 8),
+                            const Text("Ambil Foto Kegiatan"),
                           ],
                         )
                       : null,
@@ -282,18 +286,15 @@ class _JournalFormScreenState extends ConsumerState<JournalFormScreen> {
                   padding: const EdgeInsets.only(top: 8.0),
                   child: TextButton.icon(
                     onPressed: _showImageSourceSelection,
-                    icon: const Icon(LucideIcons.refreshCw),
-                    label: const Text("Ganti Foto"),
+                    icon: Icon(LucideIcons.refreshCw, color: primaryBlue), // Diubah ke Biru
+                    label: Text("Ganti Foto", style: TextStyle(color: primaryBlue)), // Diubah ke Biru
                   ),
                 ),
-
               const SizedBox(height: 32),
-
-              // Submit Button
               ElevatedButton(
                 onPressed: _isLoading ? null : _submitJournal,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF006400),
+                  backgroundColor: primaryBlue, // Diubah ke Biru
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   shape: RoundedRectangleBorder(

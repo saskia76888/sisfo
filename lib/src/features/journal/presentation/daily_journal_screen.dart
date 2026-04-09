@@ -24,6 +24,10 @@ class _DailyJournalScreenState extends ConsumerState<DailyJournalScreen> {
   final int _pageSize = 10;
   late ScrollController _scrollController;
 
+  // Variabel Warna Utama (Biru)
+  final Color primaryBlue = const Color(0xFF1976D2); 
+  final Color lightBlue = const Color(0xFFE3F2FD);
+
   @override
   void initState() {
     super.initState();
@@ -76,7 +80,6 @@ class _DailyJournalScreenState extends ConsumerState<DailyJournalScreen> {
     } catch (e) {
       if (mounted) {
         setState(() => _isLoading = false);
-        // SnackBar might be hidden by FAB, careful
       }
     }
   }
@@ -95,6 +98,7 @@ class _DailyJournalScreenState extends ConsumerState<DailyJournalScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: RefreshIndicator(
+        color: primaryBlue, // Ganti warna refresh ke Biru
         onRefresh: _refresh,
         child: CustomScrollView(
           controller: _scrollController,
@@ -106,12 +110,12 @@ class _DailyJournalScreenState extends ConsumerState<DailyJournalScreen> {
               flexibleSpace: FlexibleSpaceBar(
                 title: const Text(
                   'Jurnal Harian',
-                  style: TextStyle(color: Colors.black87),
+                  style: TextStyle(color: Colors.white), // Judul jadi Putih agar kontras
                 ),
-                background: Container(color: Colors.white),
+                background: Container(color: primaryBlue), // Background AppBar jadi Biru
               ),
-              backgroundColor: Colors.white,
-              iconTheme: const IconThemeData(color: Colors.black87),
+              backgroundColor: primaryBlue,
+              iconTheme: const IconThemeData(color: Colors.white), // Icon back jadi Putih
             ),
             if (_journals.isEmpty && !_isLoading)
               const SliverFillRemaining(
@@ -139,15 +143,15 @@ class _DailyJournalScreenState extends ConsumerState<DailyJournalScreen> {
                   (context, index) {
                     if (index == _journals.length) {
                       return _hasMore
-                          ? const Center(
+                          ? Center(
                               child: Padding(
-                                padding: EdgeInsets.all(16.0),
-                                child: CircularProgressIndicator(),
+                                padding: const EdgeInsets.all(16.0),
+                                child: CircularProgressIndicator(color: primaryBlue),
                               ),
                             )
                           : const SizedBox(
                               height: 80,
-                            ); // Bottom padding for FAB
+                            ); 
                     }
 
                     final item = _journals[index];
@@ -163,19 +167,19 @@ class _DailyJournalScreenState extends ConsumerState<DailyJournalScreen> {
                         horizontal: 16,
                         vertical: 8,
                       ),
-                      elevation: 1, // Subtle
+                      elevation: 1,
                       child: ListTile(
                         leading: Container(
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
                             color: isApproved
-                                ? Colors.green[50]
+                                ? Colors.blue[50] // Biru muda untuk yang disetujui
                                 : Colors.orange[50],
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Icon(
                             LucideIcons.book,
-                            color: isApproved ? Colors.green : Colors.orange,
+                            color: isApproved ? primaryBlue : Colors.orange, // Icon jadi Biru
                           ),
                         ),
                         title: Text(
@@ -194,8 +198,8 @@ class _DailyJournalScreenState extends ConsumerState<DailyJournalScreen> {
                               ),
                               decoration: BoxDecoration(
                                 color: isApproved
-                                    ? Colors.green.withValues(alpha: 0.1)
-                                    : Colors.orange.withValues(alpha: 0.1),
+                                    ? primaryBlue.withAlpha(25) // Aksen biru transparan
+                                    : Colors.orange.withAlpha(25),
                                 borderRadius: BorderRadius.circular(4),
                               ),
                               child: Text(
@@ -203,7 +207,7 @@ class _DailyJournalScreenState extends ConsumerState<DailyJournalScreen> {
                                 style: TextStyle(
                                   fontSize: 10,
                                   color: isApproved
-                                      ? Colors.green
+                                      ? primaryBlue // Teks jadi Biru
                                       : Colors.orange,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -232,7 +236,7 @@ class _DailyJournalScreenState extends ConsumerState<DailyJournalScreen> {
             _refresh();
           }
         },
-        backgroundColor: const Color(0xFF006400),
+        backgroundColor: primaryBlue, // FAB jadi Biru
         foregroundColor: Colors.white,
         child: const Icon(LucideIcons.plus),
       ),
@@ -263,7 +267,6 @@ class _DailyJournalScreenState extends ConsumerState<DailyJournalScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Drag Handle
                   Center(
                     child: Container(
                       width: 40,
@@ -275,8 +278,6 @@ class _DailyJournalScreenState extends ConsumerState<DailyJournalScreen> {
                     ),
                   ),
                   const SizedBox(height: 24),
-
-                  // Title
                   Text(
                     item['activity_title'] ?? 'Tanpa Judul',
                     style: const TextStyle(
@@ -285,8 +286,6 @@ class _DailyJournalScreenState extends ConsumerState<DailyJournalScreen> {
                     ),
                   ),
                   const SizedBox(height: 16),
-
-                  // Metadata
                   Row(
                     children: [
                       Icon(
@@ -308,22 +307,19 @@ class _DailyJournalScreenState extends ConsumerState<DailyJournalScreen> {
                             ? LucideIcons.checkCircle
                             : LucideIcons.clock,
                         size: 16,
-                        color: isApproved ? Colors.green : Colors.orange,
+                        color: isApproved ? primaryBlue : Colors.orange, // Icon Biru
                       ),
                       const SizedBox(width: 8),
                       Text(
                         isApproved ? 'Sudah Disetujui' : 'Menunggu Persetujuan',
                         style: TextStyle(
-                          color: isApproved ? Colors.green : Colors.orange,
+                          color: isApproved ? primaryBlue : Colors.orange, // Teks Biru
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                     ],
                   ),
-
                   const Divider(height: 32),
-
-                  // Description
                   const Text(
                     "Deskripsi Kegiatan",
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
@@ -333,10 +329,7 @@ class _DailyJournalScreenState extends ConsumerState<DailyJournalScreen> {
                     item['description'] ?? 'Tidak ada deskripsi',
                     style: const TextStyle(fontSize: 16, height: 1.5),
                   ),
-
                   const SizedBox(height: 24),
-
-                  // Evidence Image
                   if (evidenceUrl != null &&
                       (evidenceUrl as String).isNotEmpty) ...[
                     const Text(

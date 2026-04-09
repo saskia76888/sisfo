@@ -65,7 +65,7 @@ class ProfileScreen extends ConsumerWidget {
                         child: Icon(
                           LucideIcons.user,
                           size: 50,
-                          color: Color(0xFF006400),
+                          color: Color.fromARGB(255, 35, 171, 255),
                         ),
                       ),
                     const SizedBox(height: 16),
@@ -94,7 +94,7 @@ class ProfileScreen extends ConsumerWidget {
                       child: Text(
                         data['class_name'] ?? 'Kelas -',
                         style: const TextStyle(
-                          color: Color(0xFF006400),
+                          color: Color.fromARGB(255, 58, 58, 245),
                           fontWeight: FontWeight.bold,
                           fontSize: 12,
                         ),
